@@ -1,40 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>Document</title>
+    <title>체크박스 합계</title>
 </head>
 <body>
-    <script>
-        function fx1(){
-            var f = window.document.checkform;
-            var my_sum = 0;
-            var tt = "총 값의 합은 ";
-
-            for (var i = 1; i< 6; i++)
-            {
-                if (eval("f.count"+ i +".checked"))
-                {
-                    my_sum += parseInt(eval("f.count" + i +".value"));
-                }
-            }
-
-            tt +=  my_sum + "입니다";
-
-            alert(tt);
-        }
-    </script>
-
-    <form name="checkform">
-        <input type = "checkbox" name = "count1" value = "1" /> count 1 <br/>
-        <input type = "checkbox" name = "count2" value = "2" /> count 2<br/>
-        <input type = "checkbox" name = "count3" value = "3" /> count 3<br/>
-        <input type = "checkbox" name = "count4" value = "4" /> count 4<br/>
-        <input type = "checkbox" name = "count5" value = "5" /> count 5
-        <br/>
-        <br/>
-        <input type = "button" value = "confirm" onclick ="fx1()"/>
+    <form id="checkform">
+        <fieldset>
+            <legend>더할 숫자를 선택하세요</legend>
+            <label><input type="checkbox" name="count" value="1"> 1</label>
+            <label><input type="checkbox" name="count" value="2"> 2</label>
+            <label><input type="checkbox" name="count" value="3"> 3</label>
+            <label><input type="checkbox" name="count" value="4"> 4</label>
+            <label><input type="checkbox" name="count" value="5"> 5</label>
+        </fieldset>
+        <button type="button" id="select-all">모두 선택</button>
+        <button type="button" id="clear">선택 해제</button>
+        <output id="total" aria-live="polite"></output>
     </form>
+    <script>
+        const form = document.getElementById("checkform");
+        const total = document.getElementById("total");
+        const boxes = form.querySelectorAll('input[name="count"]');
+
+        function updateTotal() {
+            let sum = 0;
+            for (const box of boxes) {
+                if (box.checked) sum += Number.parseInt(box.value, 10);
+            }
+            total.textContent = "합계 " + sum;
+        }
+
+        function setAll(checked) {
+            for (const box of boxes) box.checked = checked;
+            updateTotal();
+        }
+
+        form.addEventListener("change", updateTotal);
+        document.getElementById("select-all").addEventListener("click", () => setAll(true));
+        document.getElementById("clear").addEventListener("click", () => setAll(false));
+        updateTotal();
+    </script>
+    <!-- 출처: https://freeprog.tistory.com/83 -->
 </body>
 </html>
-출처: https://freeprog.tistory.com/83 [취미로 하는 프로그래밍 !!!:티스토리]
