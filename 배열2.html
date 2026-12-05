@@ -9,6 +9,7 @@
     <script>
         var fx1 = function(){
             var f = document.checkform;
+            // 이 select에는 빈 value의 안내 옵션이 없어 페이지를 열면 첫 항목이 기본 선택된다. 따라서 아무것도 고르지 않았는지 확인하는 조건으로는 충분하지 않다.
             if(f.my_sel.value)
             {
                 alert("selected option : " + f.my_sel.value);

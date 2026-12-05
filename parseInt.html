@@ -16,6 +16,7 @@
             {
                 if (eval("f.count"+ i +".checked"))
                 {
+                    // 이 예제의 선택 값은 고정된 숫자 문자열이다. 일반 사용자 입력은 빈 값이나 NaN 여부를 검사하지 않으면 누적 합계 전체가 NaN이 될 수 있다.
                     my_sum += parseInt(eval("f.count" + i +".value"));
                 }
             }
